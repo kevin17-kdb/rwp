@@ -13,5 +13,6 @@ jobs:
           export ZIG=$(python -c "import ziglang,pathlib; print(pathlib.Path(ziglang.__file__).with_name('zig'))")
           WASM_REBUILD=1 python build.py
           node tests/replay.js
+          node tests/book.js
           node audit.js BTCUSDT.csv 500
-          git diff --exit-code -- index.html gate.wasm
+          git diff --exit-code -- index.html gate.wasm book.wasm

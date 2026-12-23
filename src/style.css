@@ -345,3 +345,14 @@ footer {
     font-size: 29px;
   }
 }
+body.labMode :is(.source,.controls,#mode,#import,#notice){display:none}
+#lab input{color:white;background:#202731;border:1px solid #485263;border-radius:5px;padding:9px;font:14px monospace}
+#lab p{line-height:1.55}
+#lab #scrub{width:100%;padding:0;accent-color:var(--lime);margin:20px 0}
+#books{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#books td{padding:7px 5px}
+#books td:last-child{text-align:right}
+#books .amber{background:#38281d;color:#ffb775}
+#books .pause{margin:50px auto;text-align:center;line-height:2}
+#sequence{font:12px monospace}
+@media(max-width:940px){#books{display:block}nav{gap:2px}nav button{font-size:12px;padding:5px}}

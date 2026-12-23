@@ -1,0 +1,21 @@
+<section hidden id="lab">
+<article>
+<div class="bar"><h2>Can a healthy-looking book be wrong?</h2><span class="chip right">BTCUSDT · 200 paired frames</span></div>
+<p>Replay captured exchange updates with controlled message loss. Both consumers check book depth and crossed prices. Only the guarded consumer checks for skipped IDs.</p>
+<div class="bar"><label>First skipped index <input id="offset" type="number" value="117" min="1" max="180"></label>
+<label>Updates removed <select id="length"><option>0</option><option>1</option><option selected>3</option><option>5</option></select></label>
+<label>Snapshot delay <select id="delay"><option>0</option><option>1</option><option selected>4</option><option>8</option></select> frames</label>
+<button id="example" class="right">Best price example</button><button id="saveLab">↓ Evidence</button></div>
+</article>
+<article>
+<h2>Accuracy vs availability</h2><div id="compare"></div>
+<div class="bar"><button id="firstError">First mismatch</button><button id="firstFix">First rebuild</button><b class="right" id="position"></b></div>
+<input type="range" aria-label="Replay frame" id="scrub" min="0">
+<div class="bar"><button id="backFrame">←</button><button id="forwardFrame">→</button><span id="sequence"></span></div>
+</article>
+<div id="books"></div>
+<article><h2>Reading the experiment</h2>
+<p>Each column shows five bid and five ask levels. Orange cells differ from the exchange snapshot at the same ID. A paused consumer publishes nothing. A blank is never scored as correct.</p>
+<p>The baseline uses the preceding 20-level snapshot. Missing frames are invisible to both consumers until the next delivery. A rebuild installs a snapshot from the trigger frame after the selected delay and replays buffered updates. A shallow snapshot can run out of known levels even without a gap, causing another pause.</p>
+<p>These are historical Binance Spot messages with simulated loss and delay. The other tabs use a separate timing log. Download Evidence for the full frame comparison.</p>
+</article></section>

@@ -316,6 +316,8 @@ el("filter").onchange = () => {
   log();
 };
 function tab(n) {
+  document.body.classList.toggle("labMode",n===3);
+  $("h1").textContent=n===3?"Order book recovery":"Feed integrity";
   document.querySelectorAll("section").forEach((s, i) => (s.hidden = i !== n));
   document
     .querySelectorAll("nav button")

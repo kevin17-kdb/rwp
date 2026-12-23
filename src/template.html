@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rift • Feed integrity</title>
 <style>@@STYLE@@</style>
 <header><div class="wrap bar"><strong class="brand"><svg viewBox="0 0 36 30" width="35"><path fill="currentColor" d="M0 27 12 3h7L7 27zm11 0L23 3h7L18 27zm11 0 7-14 4 8-3 6z"/></svg>Rift</strong>
-<nav><button class="on">Overview</button><button>Event log</button><button>Field guide</button></nav><span class="right chip" id="mode">Local replay</span><button id="import">↑ &nbsp; Import CSV</button><input type=file id="file" accept=".csv" hidden></div></header>
+<nav><button class="on">Overview</button><button>Event log</button><button>Field guide</button><button>Recovery lab</button></nav><span class="right chip" id="mode">Local replay</span><button id="import">↑ &nbsp; Import CSV</button><input type=file id="file" accept=".csv" hidden></div></header>
 <main class="wrap">
 <div class="bar title"><div><small>MARKET DATA &nbsp; / &nbsp; DIAGNOSTICS</small><h1>Feed integrity</h1></div>
 <div class="right controls"><select id="pair" aria-label="Live symbol"><option>BTCUSDT</option><option>ETHUSDT</option><option>SOLUSDT</option></select><button class="primary" id="live">◉ &nbsp; Start capture</button><button id="export">↓ &nbsp; Report</button></div></div>
@@ -27,5 +27,6 @@
 1170,snapshot,58,58,0</pre>
 <p>Use nonnegative integer milliseconds and inclusive ID ranges. Rows at the same time execute in file order. Use snapshot only once your consumer has installed a valid synchronized state. Add decision rows from the same receive clock to audit hypothetical blocks. A clock row with zero IDs can extend observation. Maximum 100,000 rows and 10 MiB. Imported data stays in this tab.</p>
 <a href="https://github.com/binance/binance-spot-api-docs/blob/master/web-socket-streams.md" target="_blank" rel="noopener">Exchange stream specification ↗</a></article></section>
+@@LAB@@
 <footer>RIFT &nbsp; / &nbsp; C++20 · WebAssembly &nbsp; / &nbsp; In-browser analysis</footer></main>
-<script>const trace=`@@TRACE@@`,binary='@@ENGINE@@';@@CODE@@</script></html>
+<script>const trace=`@@TRACE@@`,binary='@@ENGINE@@',bookBinary='@@BOOK@@',frames=@@FRAMES@@;@@CODE@@</script></html>

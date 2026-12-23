@@ -32,6 +32,18 @@ with sync_playwright() as p:
     assert '0 intervals' in tab.inner_text('#stats')
     tab.set_viewport_size({'width':390,'height':844})
     assert tab.evaluate('document.documentElement.scrollWidth')<=390
+    tab.get_by_text('Recovery lab',exact=True).click()
+    assert '46583.30' in tab.inner_text('#books')
+    assert '46580.00' in tab.inner_text('#books')
+    assert tab.evaluate('document.documentElement.scrollWidth')<=390
+    tab.click('#firstFix')
+    assert '128 / 199' in tab.inner_text('#position')
+    tab.select_option('#length','0')
+    assert tab.is_disabled('#firstError')
+    tab.click('#example')
+    with tab.expect_download() as d:
+        tab.click('#saveLab')
+    assert json.loads(d.value.path().read_text())['wrongBest']==1
     assert not errors,errors
     browser.close()
     print('Browser tests passed')

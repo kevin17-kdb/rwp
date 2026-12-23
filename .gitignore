@@ -7,3 +7,4 @@ bench
 !BTCUSDT.csv
 !tests/incident.csv
 *.json
+!book.json

@@ -4,6 +4,12 @@
 
 Rift audits receive-side depth metadata and application decision timestamps. An execution engineer can attach a JSON incident report to a bug, replay the same trace locally and enforce a time budget in CI. It runs offline with a C++20 state machine compiled to WebAssembly. There are no API keys or trading functions.
 
+## Featured experiment · Order book recovery
+
+Open **index.html → Recovery lab**. Can a one-cent spread hide a wrong price? Replay two C++ books against real Binance snapshots, drop three updates and inspect the first divergence and recovery. The sweep covers 771 overlapping loss scenarios from one recording. [Demo, results, methodology and engineering questions](EXPERIMENT.md).
+
+Run `node tests/book.js` to reproduce the sweep. The recovery lab uses book.json and book.wasm. The timing dashboard below uses a separate recording and gate.wasm.
+
 ## Try it in two minutes
 
 1. Open **index.html** in a modern browser. All assets are embedded. The bundled file is a capture of 600 BTCUSDT Binance Spot depth updates at 100 ms cadence, recorded on 23 December 2026 UTC using capture.py. Only IDs and timestamps were retained.
