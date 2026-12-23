@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rift • Feed integrity</title>
+<style>@@STYLE@@</style>
+<header><div class="wrap bar"><strong class="brand"><svg viewBox="0 0 36 30" width="35"><path fill="currentColor" d="M0 27 12 3h7L7 27zm11 0L23 3h7L18 27zm11 0 7-14 4 8-3 6z"/></svg>Rift</strong>
+<nav><button class="on">Overview</button><button>Event log</button><button>Field guide</button></nav><span class="right chip" id="mode">Local replay</span><button id="import">↑ &nbsp; Import CSV</button><input type=file id="file" accept=".csv" hidden></div></header>
+<main class="wrap">
+<div class="bar title"><div><small>MARKET DATA &nbsp; / &nbsp; DIAGNOSTICS</small><h1>Feed integrity</h1></div>
+<div class="right controls"><select id="pair" aria-label="Live symbol"><option>BTCUSDT</option><option>ETHUSDT</option><option>SOLUSDT</option></select><button class="primary" id="live">◉ &nbsp; Start capture</button><button id="export">↓ &nbsp; Report</button></div></div>
+<div id="notice" role="status"></div>
+<div class="bar source"><b id="name"></b><span id="dates"></span><button id="sample">Load recording</button><label class="right">Silence limit <select id="limit"><option>105</option><option>110</option><option selected>120</option><option>150</option><option>250</option><option>500</option><option>1000</option></select> ms</label></div>
+<section>
+<div id="stats"></div>
+<article><div class="bar"><h2>Update cadence</h2><span class="right legend"><i></i> Arrival interval &nbsp; <i class="amber"></i> Limit</span></div>
+<div id="plot"><svg id="chart" role="img" aria-label="Time between successive depth updates"></svg><output hidden></output></div>
+<div class="bar foot"><span id="range"></span><button id="inject" class="right">Simulate feed loss</button></div></article>
+<div class="split"><article><div class="bar"><h2>Incident timeline</h2><span id="count" class="chip right"></span></div><div id="incidents"></div></article><article><h2>Incident detail</h2><div id="detail"></div></article></div>
+<article><h2>Policy comparison</h2><p>Replay the same receive log with different silence limits. Sequence gaps still require a snapshot.</p><div id="policies"></div></article>
+</section>
+<section hidden><article><div class="bar"><h2>Event log</h2><select class="right" id="filter"><option>All events</option><option>Exceptions</option><option>Decisions</option></select><button id="csv">↓ CSV</button></div><div id="rows"></div><div class="bar"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div></article></section>
+<section hidden><article class="guide"><h2>Investigate a feed</h2>
+<p>Start capture opens a public Binance Spot depth stream at 100 ms cadence. Stop to freeze the trace. The recording is a separate real BTCUSDT capture. Nothing is sent to a trading account. Export the CSV from Event log before closing the tab.</p>
+<h3>What can you trust?</h3><p>The first update establishes a relative baseline. Ready means continuity since that baseline or a snapshot, within the silence limit. This monitor cannot verify the initial order book, price correctness or trade safety. A quiet market or suspended browser tab can also trigger silence. Event time is retained as evidence. All durations use receive time only.</p>
+<h3>How the gate works</h3><p>Only a new high ID refreshes the timer. After the silence limit, the next fresh contiguous update clears silence. An ID jump blocks the gate until an authoritative snapshot covers the highest observed ID. Reordered arrivals are treated conservatively. The simulation removes three updates from the middle of a copy. It never changes your original data. Open intervals end at the observation boundary for totals.</p>
+<h3>Import one ordered stream per CSV</h3><pre>receive_ms,type,first,last,event_ms
+1000,update,50,53,990
+1150,decision,0,0,0
+1160,update,56,58,1140
+1170,snapshot,58,58,0</pre>
+<p>Use nonnegative integer milliseconds and inclusive ID ranges. Rows at the same time execute in file order. Use snapshot only once your consumer has installed a valid synchronized state. Add decision rows from the same receive clock to audit hypothetical blocks. A clock row with zero IDs can extend observation. Maximum 100,000 rows and 10 MiB. Imported data stays in this tab.</p>
+<a href="https://github.com/binance/binance-spot-api-docs/blob/master/web-socket-streams.md" target="_blank" rel="noopener">Exchange stream specification ↗</a></article></section>
+<footer>RIFT &nbsp; / &nbsp; C++20 · WebAssembly &nbsp; / &nbsp; In-browser analysis</footer></main>
+<script>const trace=`@@TRACE@@`,binary='@@ENGINE@@';@@CODE@@</script></html>

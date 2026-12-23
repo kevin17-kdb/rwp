@@ -1,0 +1,17 @@
+name: Verify replay
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++20 -O2 tests/test.cpp -o /tmp/test && /tmp/test
+      - run: python -m pip install ziglang==0.13.0
+      - run: |
+          export ZIG=$(python -c "import ziglang,pathlib; print(pathlib.Path(ziglang.__file__).with_name('zig'))")
+          WASM_REBUILD=1 python build.py
+          node tests/replay.js
+          node audit.js BTCUSDT.csv 500
+          git diff --exit-code -- index.html gate.wasm

@@ -1,0 +1,9 @@
+receive_ms,type,first,last,event_ms
+1000,update,10,12,980
+1050,decision,0,0,0
+1140,decision,0,0,0
+1150,update,15,16,1140
+1160,snapshot,15,15,0
+1170,decision,0,0,0
+1180,snapshot,16,16,0
+1190,decision,0,0,0

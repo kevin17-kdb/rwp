@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+node_modules/
+test
+bench
+*.csv
+!BTCUSDT.csv
+!tests/incident.csv
+*.json
